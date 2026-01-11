@@ -5,11 +5,22 @@ import "./App.css";
 
 function App() {
   const [greetMsg, setGreetMsg] = useState("");
-  const [name, setName] = useState("");
+  const [name, setName] = useState("re");
 
   async function greet() {
+    const dummyData = {
+      designation: "Gaming Monitor",
+      price: 299.99,
+      description: "27-inch 144Hz 4K Display",
+    };
     // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke("greet", { name }));
+    setGreetMsg(
+      await invoke("create_article", {
+        designation: dummyData.designation,
+        price: dummyData.price,
+        description: dummyData.description,
+      })
+    );
   }
 
   return (
@@ -27,7 +38,7 @@ function App() {
           <img src={reactLogo} className="logo react" alt="React logo" />
         </a>
       </div>
-      <p>Click on the Tauri, Vite, and React logos to learn more.</p>
+      <p>Click on the Tauri, Vite, and React logos to learn more. sduh</p>
 
       <form
         className="row"
