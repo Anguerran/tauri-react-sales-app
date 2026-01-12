@@ -43,7 +43,8 @@ pub fn run() {
             delete_order,
             get_all_orders,
             get_order_by_id,
-            get_orders_by_article
+            get_orders_by_article,
+            get_orders_by_date
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

@@ -3,6 +3,7 @@ import { useHomePage } from "../hooks/useHomePage";
 import { AddButton } from "./History/AddButton";
 import { Filter } from "./History/Filter";
 import { HistoryList } from "./History/HistoryList";
+import { nanoid } from "zod";
 export const HomePage = () => {
   const { request } = useHomePage();
   return (
@@ -20,7 +21,6 @@ export const HomePage = () => {
                   designation: "Kossam Sachet",
                   price: 50,
                 });
-                alert("Article Added");
               }}
               className="bg-blue-secondary p-2 hover:bg-blue-accent rounded-full"
             >
@@ -37,8 +37,18 @@ export const HomePage = () => {
       </div>
       <div className="col-span-2">
         <div className=" flex flex-wrap overflow-y-auto max-h-[72svh]   justify-center gap-4">
-          {quantity.map((qty) => (
-            <AddButton key={qty} price={qty * 50} quantity={qty} />
+          {quantity.map((qty, index) => (
+            <AddButton
+              onClick={() =>
+                request.createOrderReq.action.execute({
+                  targetArticleId: 4,
+                  qty: qty,
+                })
+              }
+              key={index}
+              price={qty * 50}
+              quantity={qty}
+            />
           ))}
         </div>
       </div>

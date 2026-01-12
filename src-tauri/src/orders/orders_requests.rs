@@ -106,3 +106,19 @@ pub fn get_order_by_id(target_id: i32) -> Result<Order, String> {
         .first::<Order>(&mut conn)
         .map_err(|e| e.to_string())
 }
+
+#[tauri::command]
+pub fn get_orders_by_date(search_date: String) -> Result<Vec<Order>, String> {
+    use crate::schema::orders::dsl::*;
+    let mut conn = establish_connection();
+
+    // The pattern for LIKE
+    let pattern = format!("%{}%", search_date);
+
+    orders
+        .filter(diesel::dsl::sql::<diesel::sql_types::Bool>(
+            "strftime('%Y-%m-%d %H:%M:%S', created_at) LIKE "
+        ).bind::<diesel::sql_types::Text, _>(pattern))
+        .load::<Order>(&mut conn)
+        .map_err(|e| e.to_string())
+}
