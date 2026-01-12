@@ -1,6 +1,11 @@
+import { useCreateArticle } from "../../../Articles/application/useCase/createArticle/useCreateArticle";
+
 export const useHomePage = () => {
-  const clo = () => {
-    alert("welcome");
-  };
-  return { actions: { clo }, states: {} };
+  const createArticleReq = useCreateArticle()
+  
+  return { 
+    request:{
+      createArticleReq
+    }
+   };
 };

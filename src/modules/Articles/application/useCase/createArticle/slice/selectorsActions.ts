@@ -1,6 +1,6 @@
 
 
-import{ createArticleLoading ,createArticleError,createArticleAdapterSelector } from './selectors'
+import{ createArticleLoading ,createArticleError,articleData } from './selectors'
 import{ createArticleSlice } from './createArticleSlice'
 
 
@@ -9,7 +9,7 @@ export const createArticle ={
     selectors:{
        loading: createArticleLoading,
        error: createArticleError,
-       ...createArticleAdapterSelector
+       article: articleData
     },
     actions:{
     ...createArticleSlice.actions

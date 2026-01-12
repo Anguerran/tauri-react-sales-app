@@ -2,16 +2,16 @@ import { CreateArticleCommand } from '../../application/useCase/createArticle/Cr
 import { CreateArticleResponse } from '../../application/useCase/createArticle/CreateArticleResponse'
 import { HttpClient } from "../../../../shared/request/http/HttpClient";
 import { ArticlesGateway } from "../../gateway/ArticlesGateway"
-import { ArticlesApiRoutes } from "../../application/routes/apiRoutes";
-
+import { invoke } from "@tauri-apps/api/core"
 export class HttpArticlesGateway implements ArticlesGateway  {
 
     constructor(private client:HttpClient){}
     Articles(){
-        return
+        return 
     } 
 
  async createArticle(command:CreateArticleCommand): Promise< CreateArticleResponse > {
-    const res = await this.client.post< CreateArticleResponse>(ArticlesApiRoutes.createArticle(),{body:command});
+    alert("HttpArticlesGateway createArticle called")
+    const res = await invoke<CreateArticleResponse>("create_article", { command })
     return res
 } }

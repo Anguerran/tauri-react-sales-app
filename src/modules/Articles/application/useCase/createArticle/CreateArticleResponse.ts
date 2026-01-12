@@ -1,3 +1,3 @@
- import { ArticlesModel } from "@/modules/Articles/model/ArticlesModel";
+import { ArticlesModel } from "../../../model/ArticlesModel";
 
- export type CreateArticleResponse =  ArticlesModel[]
+ export type CreateArticleResponse =  ArticlesModel

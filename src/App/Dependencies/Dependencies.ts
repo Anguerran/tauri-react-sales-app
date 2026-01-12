@@ -1,6 +1,8 @@
-import { StatsGateway } from '../../modules/Stats/gateway/StatsGateway';
-import { StatsGateway } from '../../modules/Stats/gateway/StatsGateway';
+import { OrdersGateway } from '../../modules/Orders/gateway/OrdersGateway';
+import { OrdersGateway } from '../../modules/Orders/gateway/OrdersGateway';
+import { OrdersGateway } from '../../modules/Orders/gateway/OrdersGateway';
 export interface Dependencies {
   ArticlesGateway:ArticlesGateway,
-  StatsGateway:StatsGateway, 
+  StatsGateway:StatsGateway,
+  OrdersGateway:OrdersGateway, 
  }

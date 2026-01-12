@@ -6,29 +6,22 @@ import {
 import { createArticleAsync } from "../createArticleAsync"
 import { ErrorModel } from "../../../../../../shared/request/Error/AppError";
 import { LoadingState } from "../../../../../../shared/request/loadingState/loadingState";
-import { ArticlesModel } from "@/modules/Articles/model/ArticlesModel";
+import { ArticlesModel } from "../../../../model/ArticlesModel";
 
 
 
 export interface InitialState {
     loading:LoadingState,
     error?:ErrorModel,
-    collection:{
-        ids:string[],
-        entities:Record<string,ArticlesModel>
-    }
+ article?:ArticlesModel
 }
 
 const initialState: InitialState={
     loading:LoadingState.idle,
-    collection:{
-        ids:[],
-        entities:{}
-    }
+  
 }
 
 
-export const createArticleAdapter = createEntityAdapter<ArticlesModel>()
 
 export const createArticleSlice = createSlice({
     name:"createArticle_slice",
@@ -52,7 +45,7 @@ export const createArticleSlice = createSlice({
             .addCase(createArticleAsync.fulfilled,(state,action)=>{
                 state.loading=LoadingState.success
                 state.error = undefined
-                 createArticleAdapter.setAll(state.collection,action.payload)
+                 state.article = action.payload
             })
         }
 })

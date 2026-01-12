@@ -4,8 +4,7 @@ import { AddButton } from "./History/AddButton";
 import { Filter } from "./History/Filter";
 import { HistoryList } from "./History/HistoryList";
 export const HomePage = () => {
-  const { states, actions } = useHomePage();
-  console.log("states,actions", states, actions);
+  const { request } = useHomePage();
   return (
     <div className="grid grid-cols-5 gap-x-3 h-full">
       <div className="col-span-3  w-full ">
@@ -14,7 +13,17 @@ export const HomePage = () => {
           <div className="flex items-center gap-2">
             <FaShoppingBag className="text-blue-accent" />
             <h2>Kossam</h2>
-            <div className="bg-blue-secondary p-2 hover:bg-blue-accent rounded-full">
+            <div
+              onClick={() => {
+                request.createArticleReq.action.execute({
+                  description: "Kossam",
+                  designation: "Kossam Sachet",
+                  price: 50,
+                });
+                alert("Article Added");
+              }}
+              className="bg-blue-secondary p-2 hover:bg-blue-accent rounded-full"
+            >
               <FaPlus className="text-white" />
             </div>
           </div>
