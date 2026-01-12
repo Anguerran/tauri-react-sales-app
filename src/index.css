@@ -1,6 +1,33 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
+
+@theme {
+  /* Colors - Generates bg-blue-primary, text-yellow-primary, etc. */
+  --color-blue-primary: #0C5387;
+  --color-blue-secondary: #0F70B7;
+  --color-blue-accent: #2DAAE1;
+  --color-yellow-primary: #FFC400;
+  --color-gray-primary: #444444;
+  --color-gray-secondary: #B6B7BB;
+  --color-gray-accent: #D9D9D9;
+  --color-black-primary: #1E1E1E;
+
+  /* Custom Heights - Generates h-h38, h-h100, etc. */
+  /* Note: In v4, height/spacing are handled under --spacing-* or used as custom properties */
+  --spacing-h38: 38px;
+  --spacing-h40: 40px;
+  --spacing-h50: 50px;
+  --spacing-h30: 30px;
+  --spacing-h100: 100px;
+
+  /* Fonts - Generates font-consolas and font-intan */
+  --font-consolas: "Consolas", monospace;
+  --font-intan: "Intan", sans-serif;
+
+
+}
+
 /* Optional: Configure themes directly here */
 @plugin "daisyui" {
   themes: light, dark, cupcake;

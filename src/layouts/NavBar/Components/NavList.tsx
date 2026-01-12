@@ -1,6 +1,6 @@
 import { FC, HTMLAttributes } from "react";
 import { NavRoutes } from "../Routes/NavRoutes";
-import NAvItem from "./NavItem";
+// import NAvItem from "./NavItem";
 import { twMerge } from "tailwind-merge";
 
 export type NavItemType = {
@@ -16,9 +16,10 @@ const NavList: FC<HTMLAttributes<HTMLUListElement>> = ({ ...props }) => {
       {...props}
       className={twMerge(`flex items-center gap-5 ${props.className} `)}
     >
-      {navTable.map((item) => (
+      {/* {navTable.map((item) => (
         <NAvItem item={item} />
-      ))}
+      ))} */}
+      
     </ul>
   );
 };
