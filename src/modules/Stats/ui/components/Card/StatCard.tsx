@@ -18,7 +18,7 @@ export const StatCard: FC<Props> = (props) => {
       )}
     >
       <h2 className=" text-3xl! font-semibold">{title}</h2>
-      <h3 className=" text-2xl!  text-end font-bold">
+      <h3 className=" text-3xl!  text-end font-bold">
         {value} {currency && <span className="text-sm">{currency}</span>}
       </h3>
     </div>

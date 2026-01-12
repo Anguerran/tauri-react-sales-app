@@ -117,7 +117,7 @@ pub fn get_orders_by_date(search_date: String) -> Result<Vec<Order>, String> {
 
     orders
         .filter(diesel::dsl::sql::<diesel::sql_types::Bool>(
-            "strftime('%Y-%m-%d %H:%M:%S', created_at) LIKE "
+            "strftime('%Y-%m-%d %H:%M:%S', order_date) LIKE "
         ).bind::<diesel::sql_types::Text, _>(pattern))
         .load::<Order>(&mut conn)
         .map_err(|e| e.to_string())

@@ -1,5 +1,5 @@
 export interface OrdersModel {
-  id: string;
+  id: number;
   quantity: number;
   article_id: string;
   order_date: string;

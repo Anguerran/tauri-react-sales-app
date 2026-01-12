@@ -8,7 +8,7 @@ export class HttpArticlesGateway implements ArticlesGateway  {
 
     constructor(private client:HttpClient){}
     Articles(){
-        return 
+        return  this.client
     } 
 
  async createArticle(command:CreateArticleCommand): Promise< CreateArticleResponse > {
